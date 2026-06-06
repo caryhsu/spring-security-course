@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品列表</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background: #4CAF50; color: white; }
+    </style>
+</head>
+<body>
+    <h1>商品列表</h1>
+    <table>
+        <thead>
+            <tr><th>ID</th><th>名稱</th><th>價格</th><th>庫存</th><th>描述</th></tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.name}">商品</td>
+                <td th:text="${p.price}">100</td>
+                <td th:text="${p.stock}">10</td>
+                <td th:text="${p.description}">說明</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
