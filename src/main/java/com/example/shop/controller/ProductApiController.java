@@ -4,6 +4,7 @@ import com.example.shop.entity.Product;
 import com.example.shop.service.ProductService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import java.net.URI;
@@ -23,6 +24,12 @@ public class ProductApiController {
     @GetMapping("/{id}")
     public Product getOne(@PathVariable Long id) {
         return productService.getProduct(id);
+    }
+
+    @GetMapping("/me")
+    public String whoAmI(Authentication auth) {
+        return "Logged in as: " + auth.getName()
+                + ", roles: " + auth.getAuthorities();
     }
 
     @PostMapping
