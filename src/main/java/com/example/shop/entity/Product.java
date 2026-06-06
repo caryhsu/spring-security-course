@@ -23,4 +23,7 @@ public class Product {
     private String description;
 
     private Integer stock;
+
+    @Column(length = 50)
+    private String createdBy;
 }
