@@ -30,6 +30,7 @@
     <h2>登入</h2>
     <div th:if="${param.error}" class="error">帳號或密碼錯誤</div>
     <div th:if="${param.logout}" class="info">您已成功登出</div>
+    <div th:if="${param.registered}" class="info">註冊成功，請登入</div>
     <form th:action="@{/login}" method="post">
         <div class="form-group">
             <label>帳號</label>

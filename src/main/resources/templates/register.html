@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>註冊</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: sans-serif; display: flex;
+               justify-content: center; align-items: center;
+               min-height: 100vh;
+               background: linear-gradient(135deg, #667eea, #764ba2); }
+        .login-box { background: white; padding: 40px;
+                     border-radius: 10px; box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+                     width: 380px; }
+        h2 { text-align: center; margin-bottom: 30px; color: #333; }
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 5px; color: #555; }
+        input { width: 100%; padding: 12px; border: 1px solid #ddd;
+                border-radius: 5px; font-size: 14px; }
+        button { width: 100%; padding: 12px; background: #667eea;
+                 color: white; border: none; border-radius: 5px;
+                 font-size: 16px; cursor: pointer; }
+        button:hover { background: #5a6fd6; }
+        .field-error { color: #e74c3c; font-size: 12px; }
+        .login-link { text-align: center; margin-top: 15px; }
+    </style>
+</head>
+<body>
+<div class="login-box">
+    <h2>註冊</h2>
+    <form th:action="@{/register}" th:object="${user}" method="post">
+        <div class="form-group">
+            <label>帳號</label>
+            <input type="text" th:field="*{username}" placeholder="請輸入帳號" required>
+            <div th:if="${#fields.hasErrors('username')}" class="field-error"
+                 th:errors="*{username}"></div>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" th:field="*{email}" placeholder="請輸入 Email" required>
+            <div th:if="${#fields.hasErrors('email')}" class="field-error"
+                 th:errors="*{email}"></div>
+        </div>
+        <div class="form-group">
+            <label>密碼</label>
+            <input type="password" th:field="*{password}" placeholder="請輸入密碼" required>
+            <div th:if="${#fields.hasErrors('password')}" class="field-error"
+                 th:errors="*{password}"></div>
+        </div>
+        <button type="submit">註冊</button>
+    </form>
+    <div class="login-link">已有帳號？<a href="/login">登入</a></div>
+</div>
+</body>
+</html>
