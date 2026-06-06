@@ -22,7 +22,7 @@ public class DataInitializer implements CommandLineRunner {
                     .username("admin")
                     .password(passwordEncoder.encode("admin123"))
                     .email("admin@shop.com")
-                    .role("ADMIN")
+                    .roles(Set.of("ADMIN"))
                     .enabled(true)
                     .build();
             userRepository.save(admin);

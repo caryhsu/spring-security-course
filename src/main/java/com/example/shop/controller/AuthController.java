@@ -39,7 +39,7 @@ public class AuthController {
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .email(request.getEmail())
-                .role("USER")
+                .roles(Set.of("USER"))
                 .enabled(true)
                 .build();
         userRepository.save(user);
