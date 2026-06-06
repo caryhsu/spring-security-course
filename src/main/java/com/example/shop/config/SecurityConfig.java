@@ -1,5 +1,6 @@
 package com.example.shop.config;
 
+import com.example.shop.security.CustomOAuth2UserService;
 import com.example.shop.security.JwtAuthenticationFilter;
 import com.example.shop.service.JpaUserDetailsService;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +28,7 @@ public class SecurityConfig {
     private final JpaUserDetailsService userDetailsService;
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
     private final CorsConfigurationSource corsConfigurationSource;
+    private final CustomOAuth2UserService oAuth2UserService;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -70,6 +72,11 @@ public class SecurityConfig {
                     .deleteCookies("JSESSIONID")
                     .permitAll())
             .httpBasic(basic -> {})
+            .oauth2Login(oauth2 -> oauth2
+                    .loginPage("/login")
+                    .userInfoEndpoint(userInfo ->
+                            userInfo.userService(oAuth2UserService))
+                    .defaultSuccessUrl("/products", true))
             .addFilterBefore(jwtAuthenticationFilter,
                     UsernamePasswordAuthenticationFilter.class);
 

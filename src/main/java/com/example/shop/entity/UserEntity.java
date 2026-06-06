@@ -30,6 +30,9 @@ public class UserEntity implements UserDetails {
     @Column(unique = true, length = 100)
     private String email;
 
+    @Column(length = 50)
+    private String provider;
+
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "user_roles",
             joinColumns = @JoinColumn(name = "user_id"))

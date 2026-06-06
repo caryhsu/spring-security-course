@@ -31,6 +31,21 @@
     <div th:if="${param.error}" class="error">帳號或密碼錯誤</div>
     <div th:if="${param.logout}" class="info">您已成功登出</div>
     <div th:if="${param.registered}" class="info">註冊成功，請登入</div>
+    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+    <p style="text-align:center;color:#888;margin-bottom:15px">或使用第三方登入</p>
+    <a href="/oauth2/authorization/google"
+       style="display:block;text-align:center;padding:12px;
+              background:#fff;border:1px solid #ddd;border-radius:5px;
+              text-decoration:none;color:#333;margin-bottom:10px;">
+        使用 Google 登入</a>
+    <a href="/oauth2/authorization/github"
+       style="display:block;text-align:center;padding:12px;
+              background:#24292e;color:white;border-radius:5px;
+              text-decoration:none;">
+        使用 GitHub 登入</a>
+    <div style="text-align:center;margin-top:15px;">
+        還沒有帳號？<a href="/register">註冊</a>
+    </div>
     <form th:action="@{/login}" method="post">
         <div class="form-group">
             <label>帳號</label>
